@@ -113,7 +113,7 @@ void setup() {
         delay(500);
     }
 
-    // Initialize light sensor if enabled
+    // Initialize light sensor if enabled, even when manual brightness currently takes precedence.
     if (config.useLightSensor) {
         lightSensorInit();
     }
@@ -187,8 +187,13 @@ void loop() {
         return;
     }
 
-    // Adjust brightness if light sensor is enabled
-    if (lightSensorIsEnabled()) {
+    // Manual potentiometer brightness takes precedence over automatic light sensing.
+    if (config.useAnalogBrightness) {
+        int reading = analogRead(ANALOG_BRIGHTNESS_PIN);
+        // Keep the legacy 10-100 brightness mapping from led_sectional.ino.
+        uint8_t brightness = reading * (90.0 / 1024.0) + 10.0;
+        ledsSetBrightness(brightness);
+    } else if (lightSensorIsEnabled()) {
         lightSensorAdjustBrightness();
     }
 

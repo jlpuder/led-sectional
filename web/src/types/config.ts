@@ -20,6 +20,7 @@ export interface DeviceConfig {
   windAlternate: boolean;
   windAlternateInterval: number;
   useLightSensor: boolean;
+  useAnalogBrightness: boolean;
   lightSensorType: LightSensorType;
   minBrightness: number;
   maxBrightness: number;
@@ -96,7 +97,7 @@ export function getCategoryColorClass(code: string): string {
 
 // Default configuration
 export const DEFAULT_CONFIG: DeviceConfig = {
-  version: 2,
+  version: 3,
   dataPin: 14,
   brightness: 20,
   ledType: 'WS2811',
@@ -109,6 +110,7 @@ export const DEFAULT_CONFIG: DeviceConfig = {
   windAlternate: false,
   windAlternateInterval: 2000,
   useLightSensor: false,
+  useAnalogBrightness: false,
   lightSensorType: LightSensorType.None,
   minBrightness: 20,
   maxBrightness: 30,

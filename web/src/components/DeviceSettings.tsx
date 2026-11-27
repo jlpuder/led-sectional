@@ -35,6 +35,7 @@ export function DeviceSettings({
       windAlternate: config.windAlternate,
       windAlternateInterval: config.windAlternateInterval,
       useLightSensor: config.useLightSensor,
+      useAnalogBrightness: config.useAnalogBrightness,
       lightSensorType: config.lightSensorType,
       minBrightness: config.minBrightness,
       maxBrightness: config.maxBrightness,
@@ -83,12 +84,42 @@ export function DeviceSettings({
               max="255"
               value={localConfig.brightness || 20}
               onChange={(e) => updateConfig('brightness', parseInt(e.target.value))}
+              disabled={localConfig.useAnalogBrightness}
               className="w-full"
             />
             <div className="flex justify-between text-xs text-gray-500">
               <span>Dim</span>
               <span>Bright</span>
             </div>
+
+            <div className="flex items-center justify-between">
+              <label className="text-sm font-medium text-gray-400">
+                Potentiometer Brightness Control (A0)
+              </label>
+              <button
+                onClick={() => {
+                  const enabling = !localConfig.useAnalogBrightness;
+                  updateConfig('useAnalogBrightness', enabling);
+                  if (enabling && localConfig.useLightSensor) {
+                    updateConfig('useLightSensor', false);
+                  }
+                }}
+                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                  localConfig.useAnalogBrightness ? 'bg-blue-600' : 'bg-gray-600'
+                }`}
+              >
+                <span
+                  className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                    localConfig.useAnalogBrightness ? 'translate-x-6' : 'translate-x-1'
+                  }`}
+                />
+              </button>
+            </div>
+            {localConfig.useAnalogBrightness && (
+              <p className="text-xs text-gray-500">
+                A0 maps linearly to brightness 10–100. Do not apply 5 V directly; keep the wiper within your board's A0 voltage limit.
+              </p>
+            )}
           </div>
 
           <button
@@ -225,6 +256,9 @@ export function DeviceSettings({
               onClick={() => {
                 const enabling = !localConfig.useLightSensor;
                 updateConfig('useLightSensor', enabling);
+                if (enabling && localConfig.useAnalogBrightness) {
+                  updateConfig('useAnalogBrightness', false);
+                }
                 // Default to TSL2561 when enabling if no sensor type is set (None = 0 is falsy)
                 if (enabling && !localConfig.lightSensorType) {
                   updateConfig('lightSensorType', LightSensorType.TSL2561);

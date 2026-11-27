@@ -49,8 +49,14 @@ cd firmware
 # Build
 pio run
 
+# Build for a NodeMCU DevKit v1.0
+pio run -e nodemcuv2
+
 # Build and upload
 pio run -t upload
+
+# Upload to a NodeMCU DevKit v1.0
+pio run -e nodemcuv2 -t upload
 
 # Upload filesystem (default config)
 pio run -t uploadfs
@@ -61,7 +67,7 @@ pio run -t uploadfs
 1. Install [ESP8266 board support](https://github.com/esp8266/Arduino)
 2. Install required libraries via Library Manager (see Dependencies below)
 3. Open `firmware/src/main.cpp`
-4. Select board: `LOLIN(WEMOS) D1 mini Lite`
+4. Select your board: `LOLIN(WEMOS) D1 mini Lite` or `NodeMCU 1.0 (ESP-12E Module)`
 5. Upload
 
 ### Platform and Dependencies
@@ -146,7 +152,12 @@ The web app is deployed automatically via GitHub Actions:
 | TSL2561 SDA | GPIO 4 (D2) | Optional light sensor |
 | TSL2561 SCL | GPIO 5 (D1) | Optional light sensor |
 | Analog Light Sensor | A0 | Alternative to TSL2561 |
+| Brightness Potentiometer | A0 | Optional manual brightness control; maps input to brightness 10–100 |
 | Reset Button | GPIO 12 (D6) | Hold 3 seconds to reset WiFi |
+
+The ESP8266 ADC input is voltage-limited (1.0 V on the bare ESP8266; board-mounted
+dividers may allow more). Do not apply 5 V directly to A0. Ensure the potentiometer
+wiper stays within the A0 voltage limit for your specific board.
 
 ## Serial Command Interface
 

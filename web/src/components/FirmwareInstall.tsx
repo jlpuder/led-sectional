@@ -31,6 +31,7 @@ export function FirmwareInstall({
   const [isDisconnecting, setIsDisconnecting] = useState(false);
   const [justDisconnected, setJustDisconnected] = useState(false);
   const [installState, setInstallState] = useState<string | null>(null);
+  const [selectedBoard, setSelectedBoard] = useState<'d1_mini_lite' | 'nodemcuv2'>('d1_mini_lite');
 
   useEffect(() => {
     // Check if Web Serial is supported
@@ -254,7 +255,26 @@ export function FirmwareInstall({
 
       {/* ESP Web Tools button */}
       <div className="bg-gray-800 rounded-lg p-6 text-center">
-        <esp-web-install-button manifest="firmware/manifest.json">
+        <label className="block text-sm font-medium text-gray-300 mb-2" htmlFor="firmware-board">
+          Board
+        </label>
+        <select
+          id="firmware-board"
+          value={selectedBoard}
+          onChange={(event) => setSelectedBoard(
+            event.target.value === 'nodemcuv2' ? 'nodemcuv2' : 'd1_mini_lite'
+          )}
+          className="mb-4 w-full max-w-sm bg-gray-700 rounded-lg px-3 py-2"
+        >
+          <option value="d1_mini_lite">Wemos D1 Mini Lite</option>
+          <option value="nodemcuv2">NodeMCU DevKit v1.0</option>
+        </select>
+        <esp-web-install-button
+          key={selectedBoard}
+          manifest={selectedBoard === 'nodemcuv2'
+            ? 'firmware/manifest-nodemcuv2.json'
+            : 'firmware/manifest.json'}
+        >
           <button
             slot="activate"
             className={`px-6 py-3 rounded-lg font-medium text-lg ${

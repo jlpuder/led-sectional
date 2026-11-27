@@ -37,13 +37,16 @@ jobs:
           echo "Building with FIRMWARE_VERSION=$VERSION"
           export PLATFORMIO_BUILD_FLAGS="-DFIRMWARE_VERSION='\"$VERSION\"'"
           pio run -e d1_mini_lite
+          pio run -e nodemcuv2
 
       - name: Prepare firmware binaries
         run: |
-          # Create versioned copy for release notes
+          # Keep the existing filenames mapped to the default D1 Mini Lite build.
           cp firmware/.pio/build/d1_mini_lite/firmware.bin led-sectional-${{ github.ref_name }}.bin
-          # Create unversioned copy for "latest" URL pattern
           cp firmware/.pio/build/d1_mini_lite/firmware.bin led-sectional.bin
+          # Publish the NodeMCU build separately for board selection in the installer.
+          cp firmware/.pio/build/nodemcuv2/firmware.bin led-sectional-${{ github.ref_name }}-nodemcuv2.bin
+          cp firmware/.pio/build/nodemcuv2/firmware.bin led-sectional-nodemcuv2.bin
 
       - name: Upload firmware artifact
         uses: actions/upload-artifact@v7
@@ -52,6 +55,8 @@ jobs:
           path: |
             led-sectional-${{ github.ref_name }}.bin
             led-sectional.bin
+            led-sectional-${{ github.ref_name }}-nodemcuv2.bin
+            led-sectional-nodemcuv2.bin
 
       - name: Create Release
         if: startsWith(github.ref, 'refs/tags/')
@@ -60,6 +65,8 @@ jobs:
           files: |
             led-sectional-${{ github.ref_name }}.bin
             led-sectional.bin
+            led-sectional-${{ github.ref_name }}-nodemcuv2.bin
+            led-sectional-nodemcuv2.bin
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -76,17 +76,15 @@ jobs:
       - name: Download firmware from latest release
         run: |
           mkdir -p web/dist/firmware
-          # Download firmware binary from latest release
-          curl -L -o web/dist/firmware/led-sectional.bin \
-            "https://github.com/${{ github.repository }}/releases/latest/download/led-sectional.bin" || true
-          # Check if download succeeded
-          if [ -f web/dist/firmware/led-sectional.bin ] && [ -s web/dist/firmware/led-sectional.bin ]; then
-            echo "Firmware downloaded successfully"
-            ls -la web/dist/firmware/
-          else
-            echo "Warning: Could not download firmware from release"
-            rm -f web/dist/firmware/led-sectional.bin
-          fi
+          for asset in led-sectional.bin led-sectional-nodemcuv2.bin; do
+            if curl -fL -o "web/dist/firmware/$asset" \
+              "https://github.com/${{ github.repository }}/releases/latest/download/$asset"; then
+              echo "Downloaded $asset"
+            else
+              echo "Warning: Could not download $asset from latest release"
+              rm -f "web/dist/firmware/$asset"
+            fi
+          done
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -96,12 +94,12 @@ jobs:
           RELEASE_TAG=$(gh release view --json tagName -q '.tagName' 2>/dev/null || echo "")
           if [ -n "$RELEASE_TAG" ]; then
             VERSION="${RELEASE_TAG#v}"  # Strip leading 'v'
-            echo "Updating manifest.json version to $VERSION"
-            # Update the version in manifest.json
-            if [ -f web/dist/firmware/manifest.json ]; then
-              sed -i "s/\"version\": \"[^\"]*\"/\"version\": \"$VERSION\"/" web/dist/firmware/manifest.json
-              cat web/dist/firmware/manifest.json
-            fi
+            for manifest in web/dist/firmware/manifest.json web/dist/firmware/manifest-nodemcuv2.json; do
+              if [ -f "$manifest" ]; then
+                sed -i "s/\"version\": \"[^\"]*\"/\"version\": \"$VERSION\"/" "$manifest"
+                echo "Updated $manifest to version $VERSION"
+              fi
+            done
           else
             echo "Warning: Could not determine release version"
           fi

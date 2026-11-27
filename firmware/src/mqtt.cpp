@@ -107,7 +107,9 @@ static void mqttCallback(char* topic, byte* payload, unsigned int length) {
         if (brightness < 0) brightness = 0;
         if (brightness > 255) brightness = 255;
 
-        if (config.useLightSensor) {
+        if (config.useAnalogBrightness) {
+            Serial.println("MQTT: Brightness ignored (potentiometer control is active)");
+        } else if (config.useLightSensor) {
             // Light sensor active: control maxBrightness instead
             // The sensor will auto-adjust between minBrightness and this new max
             if (brightness != config.maxBrightness) {
@@ -235,9 +237,10 @@ void mqttPublishState() {
 
     JsonDocument doc;
     doc["state"] = config.powerOn ? "ON" : "OFF";
-    // Report maxBrightness when light sensor is active (that's what MQTT controls),
-    // otherwise report the direct brightness setting
-    doc["brightness"] = config.useLightSensor ? config.maxBrightness : config.brightness;
+    // Report the active control's brightness value.
+    doc["brightness"] = config.useAnalogBrightness
+        ? ledsGetBrightness()
+        : (config.useLightSensor ? config.maxBrightness : config.brightness);
 
     char payload[64];
     serializeJson(doc, payload, sizeof(payload));

@@ -150,6 +150,7 @@ String configToJson(const Config& config) {
     doc["windAlternate"] = config.windAlternate;
     doc["windAlternateInterval"] = config.windAlternateInterval;
     doc["useLightSensor"] = config.useLightSensor;
+    doc["useAnalogBrightness"] = config.useAnalogBrightness;
     doc["lightSensorType"] = static_cast<int>(config.lightSensorType);
     doc["minBrightness"] = config.minBrightness;
     doc["maxBrightness"] = config.maxBrightness;
@@ -196,6 +197,7 @@ bool configFromJson(const String& json, Config& config) {
     config.windAlternate = doc["windAlternate"] | DEFAULT_WIND_ALTERNATE;
     config.windAlternateInterval = doc["windAlternateInterval"] | DEFAULT_WIND_ALTERNATE_INTERVAL;
     config.useLightSensor = doc["useLightSensor"] | DEFAULT_USE_LIGHT_SENSOR;
+    config.useAnalogBrightness = doc["useAnalogBrightness"] | DEFAULT_USE_ANALOG_BRIGHTNESS;
     config.lightSensorType = static_cast<LightSensorType>(doc["lightSensorType"] | 0);
     config.minBrightness = doc["minBrightness"] | DEFAULT_MIN_BRIGHTNESS;
     config.maxBrightness = doc["maxBrightness"] | DEFAULT_MAX_BRIGHTNESS;

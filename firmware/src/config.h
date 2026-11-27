@@ -5,7 +5,7 @@
 #include <vector>
 
 // Configuration version - increment when schema changes
-#define CONFIG_VERSION 2
+#define CONFIG_VERSION 3
 
 // Hardware defaults
 #define DEFAULT_DATA_PIN 14
@@ -29,10 +29,14 @@
 
 // Light sensor defaults
 #define DEFAULT_USE_LIGHT_SENSOR false
+#define DEFAULT_USE_ANALOG_BRIGHTNESS false
 #define DEFAULT_MIN_BRIGHTNESS 20
 #define DEFAULT_MAX_BRIGHTNESS 30
 #define DEFAULT_MIN_LIGHT 16
 #define DEFAULT_MAX_LIGHT 30
+
+// Analog input for a manual brightness potentiometer
+#define ANALOG_BRIGHTNESS_PIN A0
 
 // MQTT defaults
 #define DEFAULT_MQTT_ENABLED false
@@ -79,6 +83,7 @@ struct Config {
 
     // Light sensor settings
     bool useLightSensor;
+    bool useAnalogBrightness;
     LightSensorType lightSensorType;
     int minBrightness;
     int maxBrightness;
@@ -113,6 +118,7 @@ struct Config {
         windAlternate = DEFAULT_WIND_ALTERNATE;
         windAlternateInterval = DEFAULT_WIND_ALTERNATE_INTERVAL;
         useLightSensor = DEFAULT_USE_LIGHT_SENSOR;
+        useAnalogBrightness = DEFAULT_USE_ANALOG_BRIGHTNESS;
         lightSensorType = LIGHT_SENSOR_NONE;
         minBrightness = DEFAULT_MIN_BRIGHTNESS;
         maxBrightness = DEFAULT_MAX_BRIGHTNESS;

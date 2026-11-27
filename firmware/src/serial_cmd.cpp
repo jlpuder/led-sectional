@@ -74,6 +74,7 @@ void serialCmdSendConfig() {
     cfg["windAlternate"] = config.windAlternate;
     cfg["windAlternateInterval"] = config.windAlternateInterval;
     cfg["useLightSensor"] = config.useLightSensor;
+    cfg["useAnalogBrightness"] = config.useAnalogBrightness;
     cfg["lightSensorType"] = static_cast<int>(config.lightSensorType);
     cfg["minBrightness"] = config.minBrightness;
     cfg["maxBrightness"] = config.maxBrightness;
@@ -134,6 +135,7 @@ static void processCommand(const String& cmdJson) {
             if (cfg["windAlternate"].is<bool>()) config.windAlternate = cfg["windAlternate"];
             if (cfg["windAlternateInterval"].is<unsigned long>()) config.windAlternateInterval = cfg["windAlternateInterval"];
             if (cfg["useLightSensor"].is<bool>()) config.useLightSensor = cfg["useLightSensor"];
+            if (cfg["useAnalogBrightness"].is<bool>()) config.useAnalogBrightness = cfg["useAnalogBrightness"];
             if (cfg["lightSensorType"].is<int>()) config.lightSensorType = static_cast<LightSensorType>((int)cfg["lightSensorType"]);
             if (cfg["minBrightness"].is<int>()) config.minBrightness = cfg["minBrightness"];
             if (cfg["maxBrightness"].is<int>()) config.maxBrightness = cfg["maxBrightness"];

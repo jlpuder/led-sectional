@@ -40,7 +40,8 @@ You'll need a framed sectional chart with holes drilled at each airport location
 1. Visit the [LED Sectional Configuration Tool](https://led-sectional.kyleharmon.com/configure/)
 2. Connect your controller via USB
 3. Click the **Firmware** tab
-4. Click **Install Firmware** and follow the prompts
+4. Select your board (Wemos D1 Mini Lite or NodeMCU DevKit v1.0)
+5. Click **Install Firmware** and follow the prompts
 
 ### Step 2: Connect to WiFi
 
